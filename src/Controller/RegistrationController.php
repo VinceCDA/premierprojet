@@ -6,6 +6,7 @@ use App\Entity\User;
 use DateTimeImmutable;
 use App\Form\RegistrationFormType;
 use Doctrine\ORM\EntityManagerInterface;
+use Gumlet\ImageResize;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,13 +25,25 @@ class RegistrationController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var string $plainPassword */
+            
             $plainPassword = $form->get('plainPassword')->getData();
-
             // encode the plain password
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
             $user->setCreatedAt(new DateTimeImmutable('now'));
             $entityManager->persist($user);
             $entityManager->flush();
+
+            $avatar = $form->get('avatar')->getData();
+            if ($avatar) {
+                $avatarExt = pathinfo($avatar->getClientOriginalName(), PATHINFO_EXTENSION);
+                //dd($avatarExt);
+                $directory = str_replace('\\', "/", $this->getParameter('avatar_directory'));
+                $avatar->move($directory, "default." . $avatarExt);
+                $imageResized = new ImageResize($directory . "default." . $avatarExt);
+                $imageResized->resize(200, 200);
+                $imageResized->save($directory . "image" . $user->getId() . ".webp", IMAGETYPE_WEBP);
+                unlink($directory . "default." . $avatarExt);
+            }
 
             // do anything else you need here, like send an email
 
@@ -38,7 +51,7 @@ class RegistrationController extends AbstractController
         }
 
         return $this->render('registration/register.html.twig', [
-            'registrationForm' => $form,
+            'registrationForm' => $form
         ]);
     }
 }
