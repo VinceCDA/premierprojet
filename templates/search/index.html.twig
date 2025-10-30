@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %} {% block title %}Hello SearchController!{%
+endblock %} {% block body %}
+<select name="field" id="">
+    <option value="year">Year</option>
+    <option value="title">Title</option>
+    <option value="cast">Cast</option>
+</select>
+<input type="text" name="searchText" />
+<button id="submit">Recherche</button>
+<div id="result"></div>
+<script>
+    const field = document.querySelector("select[name='field']");
+    const searchText = document.querySelector("input[name='searchText']");
+    const submit = document.getElementById("submit");
+    const result = document.getElementById("result");
+    submit.addEventListener("click", (event) => {
+        console.log(searchText);
+        switch (field.value) {
+            case "year":
+                fetch(
+                    "{{path('app_movies_filmbyyear')}}?year=" + searchText.value
+                )
+                    .then((response) => response.text())
+                    .then((json) => json.result.map((movie) => {
+                        
+                    }));
+                break;
+            case "title":
+                fetch(
+                    "{{path('app_movies_filmbytitle')}}?title=" + searchText.value
+                )
+                    .then((response) => response.text())
+                    .then((json) => console.log(json));
+                break;
+            case "cast":
+                fetch(
+                    "{{path('app_movies_filmbycast')}}?cast=" + searchText.value
+                )
+                    .then((response) => response.text())
+                    .then((json) => console.log(json));
+                break;
+            default:
+                break;
+        }
+    });
+</script>
+{% endblock %}

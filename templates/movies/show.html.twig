@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Movies{% endblock %}
+
+{% block body %}
+    <h1>Movies</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ movie.id }}</td>
+            </tr>
+            <tr>
+                <th>Slug</th>
+                <td>{{ movie.slug }}</td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>{{ movie.title }}</td>
+            </tr>
+            <tr>
+                <th>Year</th>
+                <td>{{ movie.year }}</td>
+            </tr>
+            <tr>
+                <th>Genres</th>
+                <td>{{ movie.genres }}</td>
+            </tr>
+            <tr>
+                <th>Plot</th>
+                <td>{{ movie.plot }}</td>
+            </tr>
+            <tr>
+                <th>Directors</th>
+                <td>{{ movie.directors }}</td>
+            </tr>
+            <tr>
+                <th>Cast</th>
+                <td>{{ movie.cast }}</td>
+            </tr>
+            <tr>
+                <th>Writers</th>
+                <td>{{ movie.writers }}</td>
+            </tr>
+            <tr>
+                <th>Runtime</th>
+                <td>{{ movie.runtime }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_movies_index') }}">back to list</a>
+
+    <a href="{{ path('app_movies_edit', {'id': movie.id}) }}">edit</a>
+
+    {{ include('movies/_delete_form.html.twig') }}
+{% endblock %}
